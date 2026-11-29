@@ -24,11 +24,11 @@ Al ejecutar este comando se levanta el servidor y queda habilitada toda la API.
 La base de datos H2 funciona en memoria, por lo que al reiniciar el backend se eliminan los registros cargados. 
 Para probar los préstamos primero deben existir un socio y un libro en la base.
 
-El servidor queda en disponible en **`http://localhost:8085`**.
+El servidor queda en disponible en **`http://localhost:8080`**.
 
 ### Consola H2 (Base de datos en memoria)
 Con el backend corriendo, ingresá en el navegador:
-**http://localhost:8085/h2‑console**
+**http://localhost:8080/h2‑console**
 JDBC URL: `jdbc:h2:mem:libreria`
 
 > Para detenerlo: `Ctrl + C` en la terminal donde está corriendo.
@@ -38,7 +38,7 @@ JDBC URL: `jdbc:h2:mem:libreria`
 Con el backend corriendo, abrí en el navegador:
 
 ```
-http://localhost:8085/h2-console
+http://localhost:8080/h2-console
 ```
 
 | Campo    | Valor                  |
@@ -53,7 +53,7 @@ Al completar estos campos y presionar Conectar, se pueden ver las tablas de la l
 
 ##  Rutas de la API
 
-Base URL: `http://localhost:8085`
+Base URL: `http://localhost:8080`
 
 ### Libros
 
@@ -79,13 +79,13 @@ Base URL: `http://localhost:8085`
 
 ### Préstamos
 
-| Método | Ruta                             | Descripción                 |
-|--------|----------------------------------|-----------------------------|
-| GET    | `/api/prestamos`                 | Listar todos los préstamos  |
-| GET    | `/api/prestamos/{id}`            | Buscar préstamo por ID      |
-| POST   | `/api/prestamos`                 | Crear un préstamo           |
-| PATCH  | `/api/prestamos/{id}/renovar`    | Renovar préstamo (+7 días)  |
-| PATCH  | `/api/prestamos/{id}/devolver`   | Devolver un préstamo        |
+| Método | Ruta                             | Descripción                                     |
+|--------|----------------------------------|------------------------------------------------ |
+| GET    | `/api/prestamos`                 | Listar todos los préstamos                      |
+| GET    | `/api/prestamos/{id}`            | Buscar préstamo por ID                          |
+| POST   | `/api/prestamos`                 | Crear un préstamo                               |  
+| PATCH  | `/api/prestamos/{id}/estado`     | Cambiar estado de un préstamo {"estado: "..."} |
+
 
 ### Turnos
 
@@ -103,86 +103,85 @@ Base URL: `http://localhost:8085`
 
 ```bash
 # Listar todos
-curl http://localhost:8085/api/libros
+curl http://localhost:8080/api/libros
 
 # Solo disponibles
-curl "http://localhost:8085/api/libros?disponible=true"
+curl "http://localhost:8080/api/libros?disponible=true"
 
 # Buscar por ID
-curl http://localhost:8085/api/libros/1
+curl http://localhost:8080/api/libros/1
 
 # Crear
-curl -X POST http://localhost:8085/api/libros \
+curl -X POST http://localhost:8080/api/libros/2 \
   -H "Content-Type: application/json" \
-  -d '{"id":2,"isbn":"9789500765220","titulo":"El amor en tiempos de colera","edicion":"1ra","editorial":"Sudamericana","autores":"Gabriel Garcia Marquez"}'
+  -d '{"id:2, "isbn":"9789500765220","titulo":"El amor en tiempos de colera","edicion":"2da","editorial":"Sudamericana","autores":"Gabriel Garcia Marquez"}'
 
 # Modificar
-curl -X PUT http://localhost:8085/api/libros/2 \
+curl -X PUT http://localhost:8080/api/libros/2 \
   -H "Content-Type: application/json" \
   -d '{"id":2,"isbn":"9789500765220","titulo":"Titulo nuevo","edicion":"2da","editorial":"Sudamericana","autores":"Gabriel Garcia Marquez"}'
 
 # Borrar
-curl -X DELETE http://localhost:8085/api/libros/2
+curl -X DELETE http://localhost:8080/api/libros/2
 ```
 
 ### Socios
 
 ```bash
 # Listar todos
-curl http://localhost:8085/api/socios
+curl http://localhost:8080/api/socios
 
 # Buscar por ID
-curl http://localhost:8085/api/socios/1
+curl http://localhost:8080/api/socios/1
 
 # Ver préstamos del socio
-curl http://localhost:8085/api/socios/1/prestamos
+curl http://localhost:8080/api/socios/1/prestamos
 
 # Crear
-curl -X POST http://localhost:8085/api/socios \
+curl -X POST http://localhost:8080/api/socios \
   -H "Content-Type: application/json" \
-  -d '{"id":1,"nombre":"Juan Perez","email":"juan@test.com"}'
+  -d '{"nombre":"Juan Perez","email":"juan@test.com"}'
 
 # Modificar
-curl -X PUT http://localhost:8085/api/socios/1 \
+curl -X PUT http://localhost:8080/api/socios/1 \
   -H "Content-Type: application/json" \
   -d '{"nombre":"Juan Carlos Perez","email":"juancarlos@test.com"}'
 
 # Borrar
-curl -X DELETE http://localhost:8085/api/socios/1
+curl -X DELETE http://localhost:8080/api/socios/1
 ```
 
 ### Préstamos
 
 ```bash
 # Listar todos
-curl http://localhost:8085/api/prestamos
+curl http://localhost:8080/api/prestamos
 
 # Buscar por ID
-curl http://localhost:8085/api/prestamos/1
+curl http://localhost:8080/api/prestamos/1
 
 # Crear  (el socio y el libro deben existir primero)
-curl -X POST http://localhost:8085/api/prestamos \
+curl -X POST http://localhost:8080/api/prestamos \
   -H "Content-Type: application/json" \
   -d '{"id":1,"libroId":1,"socioId":1,"fechaInicio":"2026-11-15","fechaDevolucion":"2026-11-22"}'
 
-# Renovar (+7 días)
-curl -X PATCH http://localhost:8085/api/prestamos/1/renovar
-
-# Devolver
-curl -X PATCH http://localhost:8085/api/prestamos/1/devolver
+# Cambiar estado de un préstamo
+curl -X PATCH http://localhost:8080/api/prestamos/1/estado
+-H "Content-Type: application/json"/
+-d `{"estado" : "DEVUELTO"} `
 ```
 
 ### Turnos
 
 ```bash
 # Listar todos  (IDs 1 y 2 vienen precargados)
-curl http://localhost:8085/api/turnos
+curl http://localhost:8080/api/turnos
 
 # Buscar por ID
-curl http://localhost:8085/api/turnos/1
+curl http://localhost:8080/api/turnos/1
 
 # Crear
-curl -X POST http://localhost:8085/api/turnos \
+curl -X POST http://localhost:8080/api/turnos \
   -H "Content-Type: application/json" \
   -d '{"id":3,"nombre":"Carlos Lopez","horario":"14:00 - 15:00"}'
 ```
@@ -197,7 +196,7 @@ Al crear un préstamo se valida:
 2. Un socio no puede tener más de 3 préstamos activos simultáneos.
 3. Un libro no puede estar prestado a más de una persona a la vez.
 
-Si alguna regla falla, el sistema retorna el codigo `409 Conflict` con el mensaje de error correspondiente en el body.
+Si no existe el socio o el libro se retorna `404 Not Found`; ante conflictos de reglas de negocio (como límite de préstamos o disponibilidad) se retorna `409 Conflict`, y los errores se devuelven de forma estructurada con `ProblemDetail` (o `400 Bad Request` en validaciones de datos) 
 
 ---
 
@@ -209,11 +208,11 @@ Abrí el archivo **`API_Rutas.html`** (en la raíz del proyecto) en el navegador
 
 ##  Pruebas y estado actual del proyecto
  Se implementaron las rutas API para Libros, Socios, Préstamos y Turnos, junto con ejemplos de prueba mediante curl.
- Las reglas de negocio para la creación de préstamos validan la existencia del socio y el libro, el límite de tres préstamos activos por socio y la disponibilidad del libro; en caso de incumplir alguna regla se retorna el código `409 Conflict` con el mensaje de error correspondiente.
+ Las reglas de negocio para la creación de préstamos validan la existencia del socio y el libro, (`404 Not Found` si no existen), el límite de tres préstamos activos por socio y la disponibilidad del libro (`409 Conflict` ante conflictos de reglas), devolviendo errores estructurados con `ProblemDetail` (y `400 Bad Request` en validaciones de datos).
 
 ---
 
  ##  Conclusión
  El proyecto integrador de biblioteca está desarrollado bajo una arquitectura por capas, contando con operaciones CRUD para las entidades principales, reglas de negocio definidas para la gestión de préstamos, base de datos H2 en memoria, ejemplos curl para testear cada endpoint y una interfaz web `API_Rutas.html` para facilitar las pruebas. 
  
- El sistema cumple con los requisitos solicitados en el enunciado del trabajo práctico, realizando las validaciones necesarias al momento de registrar un préstamo y retornando los códigos de error correspondientes cuando se infringe una regla de negocio. Para la entrega final se recomienda levantar el backend y comprobar el funcionamiento completo de todas las rutas.
+ El sistema cumple con los requisitos solicitados en el enunciado del trabajo práctico, aplicando validaciones de datos (incluyendo unicidad de ISBN y reglas de préstamo) y retornando los códigos de error correspondientes (`400`, `404`, `409`) con `ProblemDetail`. Para la entrega final se recomienda levantar el backend y comprobar el funcionamiento completo de todas las rutas.

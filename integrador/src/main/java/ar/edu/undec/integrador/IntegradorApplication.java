@@ -15,7 +15,7 @@ public class IntegradorApplication {
 	CommandLineRunner
 	probarLibros(LibroRepository repo) {
 		return args -> {
-			Libro libroPrueba = new Libro(1L, "9789500765213", "cien años de soledad", "Edición 50 aniversario", "Sudamericana", "Gabriel García Marquez");
+			Libro libroPrueba = new Libro(1L, "9789500765213", "cien años de soledad", "Edición 50 aniversario", "Sudamericana", "Gabriel García Marquez", true);
 			repo.guardar(libroPrueba);
 			System.out.println("Libro guardado en inventario bibloteca");
 			Libro porId = repo.buscarPorId(1L);

@@ -1,37 +1,27 @@
 package ar.edu.undec.integrador;
+import jakarta.validation.constraints.NotBlank;
 
 public class Libro {
     private Long id;
+    @NotBlank(message = "El ISBN es obligatorio")
     private String isbn;
+    @NotBlank(message = "El titulo es obligatorio")
     private String titulo;
     private String edicion;
     private String editorial;
+    @NotBlank(message = "El autor es obligatorio")
     private String autores;
     private boolean disponible;
-
-    public Libro() {
-    }
-
-    public Libro(Long id, String isbn, String titulo, String edicion, String editorial, String autores) {
+    public Libro() {}
+    public Libro(Long id, String isbn, String titulo , String edicion, String editorial, String autores, boolean disponible) {
         this.id = id;
         this.isbn = isbn;
         this.titulo = titulo;
         this.edicion = edicion;
         this.editorial = editorial;
-        this.autores = autores;
-        this.disponible = true;
-    }
-
-    public Libro(Long id, String isbn, String titulo, String edicion, String editorial, String autores, boolean disponible) {
-        this.id = id;
-        this.isbn = isbn;
-        this.titulo = titulo;
-        this.edicion = edicion;
-        this.editorial = editorial;
-        this.autores = autores;
+        this. autores = autores;
         this.disponible = disponible;
     }
-
     public Long getId() {
         return id;
     }

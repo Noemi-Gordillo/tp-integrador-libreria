@@ -221,3 +221,17 @@
    Endpoints:    19 rutas probadas y verificadas con respuestas correctas
 
 ================================================================================
+========================================================================
+8. AJUSTES POSTERIORES SEGÚN OBSERVACIONES DOCENTES (27-29/11/2026)
+========================================================================
+- Inicio de revisiones: Viernes 27 de noviembre de 2026.
+- Observaciones del docente trabajadas:
+  * Validaciones y Bean Validation: Revision de entidades/DTOs sin anotaciones de validacion (@NotBlank, @Email, validacion de email de socio) y validaciones manuales incompletas.
+  * Unicidad de ISBN: Revision/implementacion de la regla de unicidad para evitar ISBN duplicados.
+  * Respuestas de error y codigos HTTP: Revision de errores devueltos como String plano y manejo en crearPrestamo para devolver ProblemDetail / mapa de errores en 400 y distinguir 404 (socio o libro inexistente) de 409 (conflictos).
+  * Cambio de estado de prestamo: Revision para usar PATCH /{id}/estado con {"estado": ...} segun contrato en lugar de PATCH /{id}/devolver.
+  * Puerto y clases de ejemplo: Verificacion del puerto 8080 en application.properties (frente a 8085) y revision de clases del ejemplo de turnos (Turno*.java).
+- Revisiones y pruebas realizadas (27-29/11/2026):
+  * Revision de IntegradorApplication.java y del bloque de prueba al arrancar.
+  * Verificacion y guardado de application.properties (puerto 8080, consola H2 y base en memoria).
+  * Comprobacion de spring-boot-starter-web en pom.xml y ejecucion con .\mvnw.cmd spring-boot:run (finalizando con BUILD SUCCESS).s

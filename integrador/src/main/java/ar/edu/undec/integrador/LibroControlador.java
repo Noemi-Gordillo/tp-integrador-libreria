@@ -3,6 +3,8 @@ import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import java.util.NoSuchElementException;
+import jakarta.validation.Valid;
 @RestController
 @RequestMapping("/api/libros")
 public class LibroControlador {
@@ -26,31 +28,27 @@ public ResponseEntity<Libro> buscarLibroPorId(@PathVariable Long id)
     Libro libroEncontrado = libroRepository.buscarPorId(id);
     if (libroEncontrado == null)
 {
-    return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+    throw new NoSuchElementException("Libro inexistente");
 }
     return new ResponseEntity<>(libroEncontrado,HttpStatus.OK);
 }
 @PostMapping
-public ResponseEntity<Libro> crearLibro(@RequestBody Libro libro)
+public ResponseEntity<Object> crearLibro(@Valid @RequestBody Libro libro)
 {
-    if (libro.getIsbn() == null || libro.getIsbn().isBlank() || libro.getTitulo() == null || libro.getTitulo().isBlank())
-    {
-        return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+    Libro libroConMismoIsbn = libroRepository.buscarPorIsbn(libro.getIsbn());
+    if (libroConMismoIsbn != null) {
+        throw new IllegalStateException("El ISBN ya está registrado");
     }
     libroRepository.guardar(libro);
         return new ResponseEntity<>(libro,HttpStatus.CREATED); 
     }
     @PutMapping("/{id}")
-    public ResponseEntity<Libro> modificarLibro(@PathVariable Long id,@RequestBody Libro libro)
+    public ResponseEntity<Libro> modificarLibro(@PathVariable Long id, @Valid @RequestBody Libro libro)
     {
         Libro libroExistente = libroRepository.buscarPorId(id);
         if (libroExistente == null)
         {
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-        }
-        if(libro.getIsbn() == null || libro.getIsbn().isBlank() || libro.getTitulo() == null || libro.getTitulo().isBlank())
-        {
-            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+            throw new NoSuchElementException("Libro inexistente");
         }
         libroRepository.guardar(libro);
         return new ResponseEntity<>(libro, HttpStatus.OK);
@@ -61,7 +59,7 @@ public ResponseEntity<Libro> crearLibro(@RequestBody Libro libro)
         Libro libroExistente = libroRepository.buscarPorId(id);
         if (libroExistente == null)
         {
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+            throw new NoSuchElementException("Libro inexistente");
         }
         libroRepository.borrar(id);
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);

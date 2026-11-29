@@ -3,8 +3,10 @@ package ar.edu.undec.integrador;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
+import jakarta.validation.Valid;
+import java.util.NoSuchElementException;
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/prestamos")
@@ -26,45 +28,30 @@ public class PrestamoControlador {
     public ResponseEntity<?> buscarPrestamo(@PathVariable Long id) {
         Prestamo prestamo = prestamoServicio.buscarPorId(id);
         if (prestamo == null) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Préstamo no encontrado");
+            throw new NoSuchElementException("Préstamo no encontrado");
         }
         return ResponseEntity.ok(prestamo);
     }
 
     // POST /api/prestamos  → crear
     @PostMapping
-    public ResponseEntity<?> crear(@RequestBody Prestamo nuevoPrestamo) {
-        try {
+    public ResponseEntity<?> crear(@Valid @RequestBody Prestamo nuevoPrestamo) {
             Prestamo prestamoCreado = prestamoServicio.crearPrestamo(nuevoPrestamo);
             return new ResponseEntity<>(prestamoCreado, HttpStatus.CREATED);
-        } catch (RuntimeException e) {
-            return new ResponseEntity<>(e.getMessage(), HttpStatus.CONFLICT);
-        }
     }
+
 
     // PATCH /api/prestamos/{id}/renovar  → +7 días
     @PatchMapping("/{id}/renovar")
     public ResponseEntity<?> renovarPrestamo(@PathVariable Long id) {
-        try {
             Prestamo prestamoRenovado = prestamoServicio.renovarPrestamo(id);
             return ResponseEntity.ok(prestamoRenovado);
-        } catch (IllegalStateException e) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
-        } catch (RuntimeException e) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
         }
-    }
 
     // PATCH /api/prestamos/{id}/devolver  → marcar devuelto
-    @PatchMapping("/{id}/devolver")
-    public ResponseEntity<?> devolverPrestamo(@PathVariable Long id) {
-        try {
+    @PatchMapping("/{id}/estado")
+    public ResponseEntity<?> cambiarEstadoPrestamo(@PathVariable Long id, @RequestBody Map<String, String>cuerpo) {
             Prestamo prestamoDevuelto = prestamoServicio.devolverPrestamo(id);
             return ResponseEntity.ok(prestamoDevuelto);
-        } catch (IllegalStateException e) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
-        } catch (RuntimeException e) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
         }
     }
-}

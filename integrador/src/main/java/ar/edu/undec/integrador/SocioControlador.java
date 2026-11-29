@@ -3,8 +3,9 @@ package ar.edu.undec.integrador;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-
+import java.util.NoSuchElementException;
 import java.util.List;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/socios")
@@ -25,7 +26,7 @@ public class SocioControlador {
 
     // POST /api/socios  → crear
     @PostMapping
-    public ResponseEntity<?> crearSocio(@RequestBody Socio socio) {
+    public ResponseEntity<?> crearSocio(@Valid@RequestBody Socio socio) {
         if (socio.getNombre() == null || socio.getNombre().trim().isEmpty()) {
             return ResponseEntity.badRequest().body("Nombre obligatorio");
         }
@@ -41,7 +42,7 @@ public class SocioControlador {
     public ResponseEntity<?> buscarSocio(@PathVariable Long id) {
         Socio socioEncontrado = socioRepository.buscarPorId(id);
         if (socioEncontrado == null) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Socio inexistente");
+            throw new NoSuchElementException("Socio inexistente");
         }
         return ResponseEntity.ok(socioEncontrado);
     }
@@ -55,10 +56,10 @@ public class SocioControlador {
 
     // PUT /api/socios/{id}  → modificar
     @PutMapping("/{id}")
-    public ResponseEntity<?> modificarSocio(@PathVariable Long id, @RequestBody Socio socio) {
+    public ResponseEntity<?> modificarSocio(@PathVariable Long id, @Valid @RequestBody Socio socio) {
         Socio socioExistente = socioRepository.buscarPorId(id);
         if (socioExistente == null) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Socio inexistente");
+            throw new NoSuchElementException("Socio inexistente");
         }
         if (socio.getNombre() != null) {
             socioExistente.setNombre(socio.getNombre());
@@ -75,7 +76,7 @@ public class SocioControlador {
     public ResponseEntity<?> borrarSocio(@PathVariable Long id) {
         Socio socioExistente = socioRepository.buscarPorId(id);
         if (socioExistente == null) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Socio inexistente");
+            throw new NoSuchElementException("Socio inexistente");
         }
         socioRepository.borrar(id);
         return ResponseEntity.ok("Socio eliminado correctamente");
