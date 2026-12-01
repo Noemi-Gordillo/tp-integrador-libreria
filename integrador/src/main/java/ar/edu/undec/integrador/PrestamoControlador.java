@@ -7,7 +7,7 @@ import jakarta.validation.Valid;
 import java.util.NoSuchElementException;
 import java.util.List;
 import java.util.Map;
-
+@CrossOrigin(origins = "*")
 @RestController
 @RequestMapping("/api/prestamos")
 public class PrestamoControlador {

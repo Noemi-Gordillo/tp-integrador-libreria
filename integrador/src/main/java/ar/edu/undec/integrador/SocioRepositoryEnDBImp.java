@@ -6,14 +6,19 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicLong;
 
 @Repository
 public class SocioRepositoryEnDBImp implements SocioRepository {
 
     private final Map<Long, Socio> socios = new HashMap<>();
+    private final AtomicLong secuenciaId = new AtomicLong(1);
 
     @Override
     public Socio guardar(Socio socio) {
+        if (socio.getId() == null) {
+            socio.setId(secuenciaId.getAndIncrement());
+        }
         socios.put(socio.getId(), socio);
         return socio;
     }

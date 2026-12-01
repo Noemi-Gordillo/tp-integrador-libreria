@@ -9,6 +9,7 @@ import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/socios")
+@CrossOrigin(origins = "*")
 public class SocioControlador {
     private final PrestamoServicio prestamoServicio;
     private final SocioRepository socioRepository;

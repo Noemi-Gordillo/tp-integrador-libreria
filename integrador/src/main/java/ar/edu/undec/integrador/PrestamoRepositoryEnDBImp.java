@@ -6,14 +6,18 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
+import java.util.concurrent.atomic.AtomicLong;
 @Repository
 public class PrestamoRepositoryEnDBImp implements PrestamoRepository {
 
     private final Map<Long, Prestamo> prestamos = new HashMap<>();
+    private final AtomicLong secuenciaId = new AtomicLong(0);
 
     @Override
     public Prestamo guardar(Prestamo prestamo) {
+        if(prestamo.getId() == null) {
+            prestamo.setId(secuenciaId.incrementAndGet());
+        }
         prestamos.put(prestamo.getId(), prestamo);
         return prestamo;
     }
