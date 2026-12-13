@@ -10,7 +10,7 @@ public class Socio {
     @Email(message = "Debe ser un formato de correo electrónico válido")
     @NotBlank(message = "El email es obligatorio")
     private String email;
-    private boolean tieneMultaSinPagar;
+    private Boolean tieneMultaSinPagar;
 
     public Socio() {
     }
@@ -47,11 +47,11 @@ public class Socio {
         this.email = email;
     }
 
-    public boolean tieneMultaSinPagar() {
+    public Boolean tieneMultaSinPagar() {
         return tieneMultaSinPagar;
     }
 
-    public void setTieneMultaSinPagar(boolean tieneMultaSinPagar) {
+    public void setTieneMultaSinPagar(Boolean tieneMultaSinPagar) {
         this.tieneMultaSinPagar = tieneMultaSinPagar;
     }
         public String getApellido() {

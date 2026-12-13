@@ -11,7 +11,7 @@ public class Libro {
     private String editorial;
     @NotBlank(message = "El autor es obligatorio")
     private String autores;
-    private boolean disponible;
+    private Boolean disponible;
     public Libro() {}
     public Libro(Long id, String isbn, String titulo , String edicion, String editorial, String autores, boolean disponible) {
         this.id = id;
@@ -70,11 +70,11 @@ public class Libro {
         this.autores = autores;
     }
 
-    public boolean isDisponible() {
+    public Boolean isDisponible() {
         return disponible;
     }
 
-    public void setDisponible(boolean disponible) {
+    public void setDisponible(Boolean disponible) {
         this.disponible = disponible;
     }
 }
