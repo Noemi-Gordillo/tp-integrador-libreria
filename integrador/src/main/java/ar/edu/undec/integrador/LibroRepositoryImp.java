@@ -6,11 +6,13 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicLong;
 
 @Repository
 public class LibroRepositoryImp implements LibroRepository {
 
     private final Map<Long, Libro> libros = new HashMap<>();
+    private final AtomicLong secuenciaId = new AtomicLong(0);
 
     @Override
     public Libro buscarPorId(Long id) {
@@ -19,6 +21,9 @@ public class LibroRepositoryImp implements LibroRepository {
 
     @Override
     public void guardar(Libro libro) {
+        if (libro.getId() == null) {
+            libro.setId(secuenciaId.incrementAndGet());
+        }
         libros.put(libro.getId(), libro);
     }
 
